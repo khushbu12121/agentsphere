@@ -1,3 +1,4 @@
+
 name: CI
 
 on:
@@ -79,9 +80,6 @@ jobs:
   docker:
     needs: [api, ai-service, web]
     runs-on: ubuntu-latest
-    env:
-      JWT_SECRET: ci-test-jwt-secret-not-for-production
-      ENCRYPTION_KEY: 12345678901234567890123456789012
     steps:
       - uses: actions/checkout@v4
 
@@ -94,7 +92,7 @@ jobs:
       - name: Wait for API
         run: |
           for i in $(seq 1 40); do
-            if curl -fsS http://localhost:4000/ready; then
+            if curl -fsS http://localhost:4005/ready; then
               echo "API is ready"
               exit 0
             fi
@@ -107,7 +105,7 @@ jobs:
       - name: Wait for AI service
         run: |
           for i in $(seq 1 40); do
-            if curl -fsS http://localhost:8000/health; then
+            if curl -fsS http://localhost:8005/health; then
               echo "AI service is healthy"
               exit 0
             fi
@@ -120,7 +118,7 @@ jobs:
       - name: Check frontend
         run: |
           for i in $(seq 1 40); do
-            if curl -fsS http://localhost:3000 >/dev/null; then
+            if curl -fsS http://localhost:3005/login >/dev/null; then
               echo "Frontend is responding"
               exit 0
             fi
@@ -132,5 +130,4 @@ jobs:
 
       - name: Cleanup
         if: always()
-        run: docker compose down -v
-
+        run: docker compose --env-file .env.example down -v
