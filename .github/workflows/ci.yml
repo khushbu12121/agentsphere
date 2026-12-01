@@ -1,4 +1,4 @@
-﻿name: CI
+name: CI
 
 on:
   pull_request:
@@ -79,6 +79,9 @@ jobs:
   docker:
     needs: [api, ai-service, web]
     runs-on: ubuntu-latest
+    env:
+      JWT_SECRET: ci-test-jwt-secret-not-for-production
+      ENCRYPTION_KEY: 12345678901234567890123456789012
     steps:
       - uses: actions/checkout@v4
 
@@ -130,3 +133,4 @@ jobs:
       - name: Cleanup
         if: always()
         run: docker compose down -v
+
