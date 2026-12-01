@@ -1,5 +1,5 @@
-# CI pipeline (file only — this project is not pushed or deployed as part of the assessment build).
-name: CI
+﻿name: CI
+
 on:
   pull_request:
   push:
@@ -11,39 +11,56 @@ jobs:
     services:
       postgres:
         image: postgres:16-alpine
-        env: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: agentsphere_test }
-        ports: ["5432:5432"]
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: agentsphere_test
+        ports:
+          - "5432:5432"
         options: --health-cmd pg_isready --health-interval 5s --health-retries 10
-    defaults: { run: { working-directory: backend } }
+    defaults:
+      run:
+        working-directory: backend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm, cache-dependency-path: backend/package-lock.json }
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-        env: { TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/agentsphere_test }
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/agentsphere_test
       - run: npm audit --audit-level=high --omit=dev
 
   ai-service:
     runs-on: ubuntu-latest
-    defaults: { run: { working-directory: ai-service } }
+    defaults:
+      run:
+        working-directory: ai-service
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
+        with:
+          python-version: "3.12"
       - run: pip install -r requirements.txt pip-audit
-      - run: python -m pytest -q            # includes prompt-regression evals (evals/prompt-regression.json)
+      - run: python -m pytest -q
       - run: python -m benchmarks.bench_pipeline
       - run: pip-audit -r requirements.txt || true
 
   web:
     runs-on: ubuntu-latest
-    defaults: { run: { working-directory: frontend } }
+    defaults:
+      run:
+        working-directory: frontend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
@@ -53,28 +70,63 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
+        with:
+          fetch-depth: 0
       - uses: gitleaks/gitleaks-action@v2
-        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   docker:
     needs: [api, ai-service, web]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker compose --env-file .env.example build
-      - name: Smoke test stack
-        run: |
-          docker compose --env-file .env.example up -d
-          for i in $(seq 1 40); do curl -fs http://localhost:4000/ready && break; sleep 3; done
-          curl -fs http://localhost:8000/health
-          docker compose down -v
 
-  deploy-approval:
-    # Deployment requires manual approval through a protected GitHub environment.
-    if: github.ref == 'refs/heads/main'
-    needs: [docker]
-    runs-on: ubuntu-latest
-    environment: production   # configure required reviewers in repo settings
-    steps:
-      - run: echo "Deployment intentionally not configured for this local-only MVP."
+      - name: Build Docker images
+        run: docker compose --env-file .env.example build
+
+      - name: Start stack
+        run: docker compose --env-file .env.example up -d
+
+      - name: Wait for API
+        run: |
+          for i in $(seq 1 40); do
+            if curl -fsS http://localhost:4000/ready; then
+              echo "API is ready"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "API failed to become ready"
+          docker compose logs
+          exit 1
+
+      - name: Wait for AI service
+        run: |
+          for i in $(seq 1 40); do
+            if curl -fsS http://localhost:8000/health; then
+              echo "AI service is healthy"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "AI service failed to become healthy"
+          docker compose logs
+          exit 1
+
+      - name: Check frontend
+        run: |
+          for i in $(seq 1 40); do
+            if curl -fsS http://localhost:3000 >/dev/null; then
+              echo "Frontend is responding"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "Frontend failed to respond"
+          docker compose logs
+          exit 1
+
+      - name: Cleanup
+        if: always()
+        run: docker compose down -v
