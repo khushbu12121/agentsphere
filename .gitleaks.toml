@@ -1,0 +1,5 @@
+[allowlist]
+description = "Allow only the known dummy encryption key used for CI"
+regexes = [
+  '''ZGV2LW9ubHktZW5jcnlwdGlvbi1rZXktMzJieXRlcyE='''
+]
