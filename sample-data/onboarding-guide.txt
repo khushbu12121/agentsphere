@@ -1,0 +1,13 @@
+Acme Cloud — Customer Onboarding Guide (Synthetic Demo Document)
+
+Week 1: Setup
+Create your workspace, invite teammates and connect at least one data source. Most customers connect their web app tracking script first. The onboarding specialist schedules a 45-minute kickoff call within 2 business days of signup.
+
+Week 2: First dashboards
+Build a north-star metric dashboard and a weekly active users chart. Use templates from the gallery to save time. Enable scheduled email reports for stakeholders.
+
+Week 3: Automation
+Set up alerts for anomalies, for example when daily signups drop more than 20% compared with the previous week. Alerts can be routed to email, Slack or a webhook.
+
+Success criteria
+An onboarding is considered successful when the customer has 3 active dashboards, at least 5 weekly active users and one automated report. Customers who reach these milestones in 30 days renew at a 92% rate.

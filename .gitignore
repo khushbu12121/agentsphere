@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Frontend build
+.next/
+out/
+dist/
+build/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Database / local data
+pgdata/
+*.sqlite
+*.db
+
+# Test artifacts
+playwright-report/
+test-results/
+coverage/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Temporary files
+tmp/
+temp/

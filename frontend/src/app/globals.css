@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-bg: #fafafa;
+  --color-panel: #ffffff;
+  --color-line: #e7e7ea;
+  --color-line-strong: #d4d4d8;
+  --color-ink: #18181b;
+  --color-ink-2: #52525b;
+  --color-ink-3: #8a8a93;
+  --color-brand: #4f46e5;
+  --color-brand-600: #4338ca;
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+::selection {
+  background: var(--color-brand-100);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* markdown-ish output rendering */
+.prose-output p { margin: 0 0 0.6rem; }
+.prose-output ul { list-style: disc; padding-left: 1.25rem; margin: 0 0 0.6rem; }
+.prose-output li { margin: 0.15rem 0; }
+.prose-output code { font-family: var(--font-mono); font-size: 0.85em; background: #f4f4f5; padding: 0.05rem 0.3rem; border-radius: 4px; }
+.prose-output strong { font-weight: 600; }
+
+@keyframes shimmer { 100% { transform: translateX(100%); } }

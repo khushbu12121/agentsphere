@@ -1,0 +1,19 @@
+Acme Cloud — Product FAQ (Synthetic Demo Document)
+
+What is Acme Cloud?
+Acme Cloud is a managed analytics platform that ingests event data, builds dashboards and sends automated reports. It is used by product, marketing and operations teams.
+
+Which plans are available?
+There are three plans. Starter costs 29 USD per month and includes 3 dashboards and 1 million events. Pro costs 99 USD per month and includes unlimited dashboards, 20 million events and scheduled reports. Enterprise is custom priced and adds SSO, audit logs, a 99.95% uptime SLA and a dedicated success manager.
+
+How do I reset my password?
+Open the login page, choose "Forgot password" and follow the link sent to your email. Reset links expire after 30 minutes. Administrators can force a password reset from Settings > Members.
+
+What are the support hours?
+Standard support is available Monday to Friday, 9:00 to 18:00 IST. Enterprise customers get 24/7 priority support with a 1-hour first response target for critical incidents.
+
+Does Acme Cloud support data export?
+Yes. Data can be exported as CSV or Parquet from any dashboard, or streamed to S3-compatible storage on the Pro and Enterprise plans.
+
+Where is data stored?
+Customer data is stored in the region selected at signup: India (Mumbai), EU (Frankfurt) or US (Virginia). Data never leaves the selected region.

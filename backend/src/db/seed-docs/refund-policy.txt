@@ -1,0 +1,16 @@
+Acme Cloud — Refund & Cancellation Policy (Synthetic Demo Document)
+
+Overview
+Acme Cloud offers a 30-day money-back guarantee on all annual subscriptions. Monthly plans can be cancelled at any time and are not refunded for partial months.
+
+Eligibility
+Customers on annual Pro or Enterprise plans may request a full refund within 30 days of purchase. After 30 days, refunds are prorated based on unused full months, minus a 10% processing fee. Refunds above 500 USD require approval from a finance manager before they are issued.
+
+How to request a refund
+Customers should email billing@acme.test with their account ID and reason for cancellation. Support agents must verify the account owner, confirm the purchase date, and log the request in the billing system. Refunds are returned to the original payment method within 5 to 7 business days.
+
+Exceptions
+Usage-based overage charges are non-refundable. Accounts terminated for abuse or violation of the acceptable use policy are not eligible for refunds. Promotional credits have no cash value.
+
+Escalation
+If a customer disputes a refund decision, escalate the ticket to the Billing Escalations queue. The escalation team responds within 2 business days.
