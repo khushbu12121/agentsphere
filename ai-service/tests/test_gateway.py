@@ -65,7 +65,7 @@ async def test_retry_then_fallback_on_outage(monkeypatch):
 
     monkeypatch.setattr(gateway.GeminiProvider, "generate", boom)
     monkeypatch.setattr(gateway, "MAX_RETRIES", 2)
-    res = await gateway.generate(GenerateRequest(**req(provider="gemini", api_key="test-key-123456", mode="answer", user_input="hi")))
+    res = await gateway.generate(GenerateRequest(**req(provider="gemini", api_key="fake-key-for-unit-test", mode="answer", user_input="hi")))
     assert calls["n"] == 3  # 1 try + 2 retries
     assert res.fallback and res.provider == "demo" and res.attempts == 3
 
@@ -79,7 +79,7 @@ async def test_non_retryable_error_not_retried(monkeypatch):
         raise ProviderError("rejected (400)", False)
 
     monkeypatch.setattr(gateway.GeminiProvider, "generate", bad)
-    res = await gateway.generate(GenerateRequest(**req(provider="gemini", api_key="test-key-123456", mode="answer", user_input="hi")))
+    res = await gateway.generate(GenerateRequest(**req(provider="gemini", api_key="fake-key-for-unit-test", mode="answer", user_input="hi")))
     assert calls["n"] == 1 and res.fallback
 
 
@@ -94,7 +94,7 @@ async def test_retry_recovers(monkeypatch):
         return "ok from gemini", 10, 4
 
     monkeypatch.setattr(gateway.GeminiProvider, "generate", flaky)
-    res = await gateway.generate(GenerateRequest(**req(provider="gemini", api_key="test-key-123456", mode="answer", user_input="hi")))
+    res = await gateway.generate(GenerateRequest(**req(provider="gemini", api_key="fake-key-for-unit-test", mode="answer", user_input="hi")))
     assert res.text == "ok from gemini" and not res.fallback and res.attempts == 2
     assert res.cost_usd == gateway.cost("gemini-2.0-flash", 10, 4)
 
@@ -109,3 +109,4 @@ def test_provider_health(client):
     h = client.get("/v1/providers/health").json()
     assert h["providers"]["demo"]["status"] == "ok"
     assert "gemini" in h["providers"]
+
